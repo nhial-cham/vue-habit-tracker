@@ -5,6 +5,8 @@ import { ref, computed, watch } from 'vue';
 import HabitCard from "../components/HabitCard.vue";
 import HabitForm from "../components/HabitForm.vue";
 import StatsCard from "../components/StatsCard.vue";
+// Import the Page CSS styles
+import "../styles/HabitView.css";
 
 // Define the variable reference (data type)
 const habits = ref (
@@ -71,6 +73,8 @@ const addHabit = (habit) => {
                 :habit="habit"
                 @toggle="toggleHaabit"
             />
+
         </section>
     </div>
+    
 </template>

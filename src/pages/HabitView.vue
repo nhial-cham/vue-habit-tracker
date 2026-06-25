@@ -52,14 +52,14 @@ const addHabit = (habit) => {
     <div class="container">
         <header class="hero">
             <h1>Smart Habit Tracker</h1>
-            <p>Buld better habits everyday</p>
+            <p>Build better habits everyday</p>
 
         </header>
 
         <section class="stats-grid">
 
              <StatsCard title="Total" :value="total" />
-             <StatsCard title="Completed" :value="Commpleted" />
+             <StatsCard title="Completed" :value="completed" />
             <StatsCard title="Pending" :value="pending" />
 
         </section>
@@ -71,7 +71,7 @@ const addHabit = (habit) => {
                 v-for="habit in habits"
                 :key="habit.id"
                 :habit="habit"
-                @toggle="toggleHaabit"
+                @toggle="toggleHabit"
             />
 
         </section>

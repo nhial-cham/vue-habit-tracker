@@ -17,7 +17,7 @@ const submitHabit = () => {
         return;
     }
     
-    emit("create", { ...form,})
+    emit("create", { ...form, completed: false})
     
     form.name = "";
 };

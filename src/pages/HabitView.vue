@@ -1,80 +1,55 @@
 <script setup>
-// Import the vue.js function to manage the page
-import { ref, computed, watch } from 'vue';
-// Import the pages components
+// Import the Vue,js function to manage the page
+import { watch } from "vue";
+// Import the page components
 import HabitCard from "../components/HabitCard.vue";
 import HabitForm from "../components/HabitForm.vue";
 import StatsCard from "../components/StatsCard.vue";
-// Import the Page CSS styles
-import "../styles/HabitView.css";
+// Import the shared composable
+import useHabits from "../composables/useHabits.js";
+// Import the page CSS styles
+import "../styles/pages/HabitView.css";
 
-// Define the variable reference (data type)
-const habits = ref (
-    [
-        {
-            id: 1,
-            name: "Morning Run",
-            category: "Fitness",
-            priority: "High",
-            completed: true
-        },
-        {
-            id: 2,
-            name: "Reading Book",
-            category: "Learning",
-            priority: "Medium",
-            completed: false
-        }
-    ]
-);
+// Destructure everything needed from the shared composable
+const { habits, total, completed, pending, addHabit, toggleHabit } = useHabits();
 
-const addHabit = (habit) => {
-    habits.value.push({...habit, id: Date.now()});    
-    };
-
-    const toggleHabit = (id) => {
-        const habit = habits.value.find(item => item.id === id);
-
-        habit.completed = !habit.completed;
-    };
-
-    const total = computed(() => habits.value.length);
-
-    const  completed = computed(() => habits.value.filter(h => h.completed).length);
-
-    const pending = computed(() => total.value - completed.value);
-
-    watch(habits, () => {console.log("habits updated");}, { deep: true });
+// Watch for habit changes (deep)
+watch(habits, () => { console.log("habits updated"); }, { deep: true });
 
 </script>
 
 <template>
-    <div class="container">
-        <header class="hero">
-            <h1>Smart Habit Tracker</h1>
-            <p>Build better habits everyday</p>
 
-        </header>
+<div class="container">
 
-        <section class="stats-grid">
+    <header class="hero">
 
-             <StatsCard title="Total" :value="total" />
-             <StatsCard title="Completed" :value="completed" />
-            <StatsCard title="Pending" :value="pending" />
+        <h1>Smart Habit Tracker</h1>
 
-        </section>
+        <p>Build better habits every day</p>
 
-        <HabitForm @create="addHabit" />
+    </header>
 
-        <section class="habits-grid">
-            <HabitCard
-                v-for="habit in habits"
-                :key="habit.id"
-                :habit="habit"
-                @toggle="toggleHabit"
-            />
+    <section class="stats-grid">
 
-        </section>
-    </div>
-    
+        <StatsCard title="Total"     :value="total" />
+        <StatsCard title="Completed" :value="completed" />
+        <StatsCard title="Pending"   :value="pending" />
+
+    </section>
+
+    <HabitForm @create="addHabit" />
+
+    <section class="habits-grid">
+
+        <HabitCard 
+            v-for="habit in habits"
+            :key="habit.id"
+            :habit="habit"
+            @toggle="toggleHabit"
+        />
+
+    </section>
+</div>
+
 </template>
